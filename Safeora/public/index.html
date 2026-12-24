@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0">
+
+    <title>Safeora - Women Safety</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<section id="authPage" class="auth-layout">
+
+    <div class="welcome-section">
+        <div class="logo">S</div>
+
+        <h1>Safeora</h1>
+        <h2>Safety + Aura</h2>
+
+        <p>A Circle of Safety Around You.</p>
+
+        <div class="intro-features">
+            <span>Emergency SOS</span>
+            <span>Smart Journey Monitoring</span>
+            <span>Trusted Guardians</span>
+            <span>Smartwatch Integration</span>
+        </div>
+    </div>
+
+    <div class="login-section">
+
+        <div class="auth-card">
+
+            <h2 id="authTitle">Welcome to Safeora</h2>
+
+            <div class="tabs">
+                <button type="button"
+                        data-action="login-tab">
+                    Login
+                </button>
+
+                <button type="button"
+                        data-action="register-tab">
+                    Register
+                </button>
+            </div>
+
+            <form id="loginForm">
+                <label>Email Address</label>
+                <input name="email" type="email"
+                       placeholder="Enter email"
+                       autocomplete="email" required>
+
+                <label>Password</label>
+                <input name="password" type="password"
+                       placeholder="Enter password"
+                       autocomplete="current-password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" hidden>
+
+                <label>Full Name</label>
+                <input name="name" required>
+
+                <label>Email Address</label>
+                <input name="email" type="email" required>
+
+                <label>Phone Number</label>
+                <input name="phone" type="tel">
+
+                <label>Account Type</label>
+                <select name="role">
+                    <option value="user">
+                        Women / Student
+                    </option>
+                    <option value="guardian">
+                        Guardian / Family
+                    </option>
+                </select>
+
+                <label>Password</label>
+                <input name="password" type="password"
+                       minlength="10" required>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p id="authMessage" role="status"></p>
+
+            <a href="tel:112" class="emergency-link">
+                Emergency Assistance - Call 112
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<div id="application" hidden>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo small-logo">S</div>
+            <div>
+                <strong>Safeora</strong>
+                <small>Safety + Aura</small>
+            </div>
+        </div>
+
+        <nav id="navigation"></nav>
+
+        <button class="logout"
+                data-action="logout">
+            Logout
+        </button>
+
+    </aside>
+
+    <section class="workspace">
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <small id="profileInfo"></small>
+            </div>
+
+            <div class="header-buttons">
+                <span id="networkStatus"></span>
+
+                <a class="call-button" href="tel:112">
+                    Call 112
+                </a>
+            </div>
+
+        </header>
+
+        <main class="content">
+
+            <div id="statusMessage"
+                 class="notice"
+                 role="status"
+                 aria-live="polite">
+                Safeora is ready.
+            </div>
+
+            <div id="view"></div>
+
+        </main>
+
+    </section>
+
+</div>
+
+<dialog id="sosDialog">
+
+    <h2>Emergency SOS</h2>
+
+    <p>Preparing your guardian alert.</p>
+
+    <h1 id="countdown">3</h1>
+
+    <button class="danger"
+            data-action="cancel-sos">
+        Cancel
+    </button>
+
+    <button data-action="send-now">
+        Send Now
+    </button>
+
+</dialog>
+
+<dialog id="fakeCallDialog">
+
+    <div class="caller-icon">F</div>
+
+    <h2 id="fakeName">Family</h2>
+
+    <p id="fakeStatus">Simulated incoming call</p>
+
+    <div class="actions">
+        <button class="success"
+                data-action="accept-fake">
+            Accept
+        </button>
+
+        <button class="danger"
+                data-action="end-fake">
+            Decline / End
+        </button>
+    </div>
+
+</dialog>
+
+</body>
+</html>
